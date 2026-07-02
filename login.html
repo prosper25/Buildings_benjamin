@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />
+    <title>WiFi Login — Benjamin Networks Solnz</title>
+    <link rel="preconnect" href="https://hspotagent.com" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --primary: #1a3c5e;
+        --accent: #e8a020;
+        --bg: #f4f6f9;
+        --card: #ffffff;
+        --text: #1e2a38;
+        --muted: #6b7a8d;
+        --border: #dde3ec;
+        --success: #2e7d5b;
+        --error: #c0392b;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      /* Top bar */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--primary) 0%,
+          var(--accent) 100%
+        );
+      }
+
+      /* Banner */
+      .hero-banner {
+        width: 100%;
+        max-width: 420px;
+        margin-bottom: 15px;
+      }
+      .hero-banner img {
+        width: 100%;
+        border-radius: 12px;
+        display: block;
+      }
+
+      /* Card */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        width: 100%;
+        max-width: 420px;
+        overflow: hidden;
+        box-shadow: 0 4px 24px rgba(26, 60, 94, 0.1);
+      }
+
+      /* Header */
+      .card-header {
+        background: var(--primary);
+        padding: 32px 32px 28px;
+        text-align: center;
+      }
+
+      .wifi-icon {
+        width: 52px;
+        height: 52px;
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+      }
+
+      .wifi-icon svg {
+        color: #fff;
+        width: 26px;
+        height: 26px;
+      }
+
+      .card-header h1 {
+        font-family: "DM Serif Display", serif;
+        font-size: 22px;
+        font-weight: 400;
+        color: #fff;
+        letter-spacing: 0.2px;
+      }
+
+      .card-header p {
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.65);
+        margin-top: 6px;
+        font-weight: 300;
+      }
+
+      /* Network badge */
+      .network-badge {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 6px;
+        padding: 7px 14px;
+        margin-top: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #4cde8c;
+        flex-shrink: 0;
+      }
+
+      .network-badge span {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 500;
+        letter-spacing: 0.3px;
+      }
+      .promo-card {
+        margin-top: 15px;
+        background: #fff8ec;
+        border: 1px solid #e8a020;
+        color: #1a3c5e;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      /* Body */
+      .card-body {
+        padding: 28px 32px 32px;
+      }
+
+      /* Tabs */
+      .tabs {
+        display: flex;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+
+      .tab {
+        flex: 1;
+        padding: 10px;
+        text-align: center;
+        font-size: 13.5px;
+        font-weight: 500;
+        cursor: pointer;
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+
+      .tab.active {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      /* Panels */
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+
+      /* Form */
+      .field {
+        margin-bottom: 16px;
+      }
+
+      label {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        margin-bottom: 6px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="password"],
+      select {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        font-size: 14.5px;
+        font-family: "DM Sans", sans-serif;
+        color: var(--text);
+        background: #fff;
+        outline: none;
+        transition: border-color 0.15s;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--primary);
+      }
+
+      /* Plan selector */
+      .plans {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .plan {
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 8px;
+        text-align: center;
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          background 0.15s;
+      }
+
+      .plan:hover {
+        border-color: var(--primary);
+      }
+
+      .plan.selected {
+        border-color: var(--accent);
+        background: #fff8ec;
+      }
+
+      .plan-price {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .plan-label {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .plan-speed {
+        font-size: 10.5px;
+        color: var(--accent);
+        font-weight: 600;
+        margin-top: 4px;
+      }
+
+      /* Button */
+      .btn {
+        width: 100%;
+        padding: 13px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        letter-spacing: 0.2px;
+        transition:
+          background 0.15s,
+          opacity 0.15s;
+        margin-top: 4px;
+      }
+
+      .btn:hover {
+        background: #162f4a;
+      }
+      .btn:active {
+        opacity: 0.9;
+      }
+
+      .btn.accent {
+        background: var(--accent);
+        color: #fff;
+      }
+      .btn.accent:hover {
+        background: #c98a18;
+      }
+
+      /* Divider */
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 18px 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      /* Free access note */
+      .free-note {
+        background: #f0f9f4;
+        border: 1px solid #b7e0ca;
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 13px;
+        color: var(--success);
+        line-height: 1.5;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .free-note svg {
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .terms-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 15px;
+        margin-bottom: 15px;
+      }
+      .terms-check input {
+        margin-top: 3px;
+        accent-color: var(--primary);
+        flex-shrink: 0;
+      }
+      .label-term {
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 400;
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      /* Status messages */
+      .msg {
+        border-radius: 7px;
+        padding: 11px 14px;
+        font-size: 13px;
+        margin-top: 12px;
+        display: none;
+      }
+
+      .msg.success {
+        background: #f0f9f4;
+        border: 1px solid #b7e0ca;
+        color: var(--success);
+        display: block;
+      }
+      .msg.error {
+        background: #fdf1f1;
+        border: 1px solid #e8b4b4;
+        color: var(--error);
+        display: block;
+      }
+
+      /* Packages */
+      .popular-packages {
+        margin-top: 25px;
+      }
+      .popular-packages h3 {
+        margin-bottom: 10px;
+        color: #1a3c5e;
+      }
+      .package-item {
+        background: #f8f9fb;
+        border: 1px solid #dde3ec;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+      }
+
+      /* Voucher */
+      .vucher-result-card {
+        display: none;
+        margin-top: 20px;
+        padding: 18px;
+        border-radius: 10px;
+        border: 1px solid #dde3ec;
+        background: #f8f9fb;
+        text-align: center;
+      }
+
+      .voucher-result-card h3 {
+        color: #1a3c5e;
+        margin-bottom: 10px;
+      }
+
+      .generated-code {
+        font-size: 22px;
+        font-weight: 700;
+        color: #e8a020;
+        letter-spacing: 2px;
+        margin: 15px 0;
+      }
+
+      .voucher-details {
+        color: #6b7a8d;
+        font-size: 13px;
+        margin-bottom: 15px;
+      }
+      /* Footer */
+      .card-footer {
+        border-top: 1px solid var(--border);
+        padding: 14px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .footer-brand {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .footer-brand span {
+        color: var(--primary);
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 14px;
+      }
+      .footer-links a {
+        font-size: 11.5px;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .footer-links a:hover {
+        color: var(--primary);
+      }
+
+      /* Helper classes */
+      .label-term {
+        text-transform: none;
+        letter-spacing: 0;
+        font-weight: 400;
+      }
+
+      .label-plan {
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .input-uppercase {
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+
+      .whatsapp-float {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #25d366;
+        color: white;
+        text-decoration: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 28px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        z-index: 9999;
+      }
+
+      /*============================ Benjamin Networks Learning Hub ======================= */
+      .learning-widget {
+        display: block;
+        width: 100%;
+        max-width: 420px;
+        margin: 22px auto 0;
+        background: #ffffff;
+        border: 1px solid #dde3ec;
+        border-radius: 16px;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        box-shadow: 0 8px 25px rgba(26, 60, 94, 08);
+        transition: 0.3s ease;
+      }
+
+      .learning-widget:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 45px rgba(26, 60, 94, 0.16);
+      }
+
+      .widget-header {
+        padding: 18px 18px 12px;
+      }
+
+      .featured-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 30px;
+        background: #e8a020;
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+      }
+
+      .widget-header h3 {
+        margin-top: 10px;
+        color: #1a3c5e;
+        font-size: 18px;
+      }
+
+      .widget-thumbnail {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .widget-thumbnail img {
+        width: 100%;
+        display: block;
+      }
+
+      .play-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: #1a3c5e;
+        transition: 0.25s;
+      }
+
+      .learning-widget:hover .play-icon {
+        transform: translate(-50%, -50%) scale(1.08);
+      }
+
+      .widget-content {
+        padding: 18px;
+      }
+
+      .widget-content h4 {
+        color: #1a3c5e;
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+
+      .widget-footer span {
+        background: #f4f6f9;
+        padding: 8px 12px;
+        border-radius: 30px;
+        font-size: 12px;
+        color: #1a3c5e;
+        font-weight: 600;
+      }
+      /* Responsive */
+      @media (max-width: 460px) {
+        .card-body {
+          padding: 22px 20px 26px;
+        }
+        .card-header {
+          padding: 26px 20px 22px;
+        }
+        .card-footer {
+          padding: 12px 20px;
+          flex-direction: column;
+          gap: 8px;
+          text-align: center;
+        }
+        .plans {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Promotion Banner-->
+    <div class="topbar"></div>
+    <div class="hero-banner">
+      <img
+        id="banner"
+        src="img/banner/banner-1.jpg"
+        alt="Benjamin Networks Promotion"
+      />
+    </div>
+    <div class="card">
+      <!-- Header -->
+      <div class="card-header">
+        <div class="wifi-icon">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12.55a11 11 0 0114.08 0" />
+            <path d="M1.42 9a16 16 0 0121.16 0" />
+            <path d="M8.53 16.11a6 6 0 016.95 0" />
+            <line x1="12" y1="20" x2="12.01" y2="20" />
+          </svg>
+        </div>
+        <h1>Welcome — Connect to WiFi</h1>
+        <p>Select a plan or sign in to get online</p>
+        <div class="network-badge">
+          <div class="dot"></div>
+          <span>Fast • Reliable • Affordable</span>
+        </div>
+        <div class="promo-card">
+          🎁Special Offer: Buy a Daily Package and get 2 Extra Hours Free!
+        </div>
+      </div>
+
+      <div class="card-body">
+        <!-- Tabs -->
+        <div class="tabs">
+          <button
+            class="tab active"
+            type="button"
+            onclick="switchTab('member')"
+          >
+            Member
+          </button>
+          <button class="tab" type="button" onclick="switchTab('voucher')">
+            Voucher
+          </button>
+        </div>
+
+        <!-- Login Panel -->
+        <div class="panel active" id="panel-member">
+          <form action="$(link-login-only)" method="post">
+            <input type="hidden" name="dst" value="$(link-orig)" />
+            <input type="hidden" name="popup" value="true" />
+            <div class="field">
+              <label>Username</label>
+              <input type="text" name="username" placeholder="Enter Username" />
+            </div>
+            <div class="field">
+              <label>Password</label>
+              <input
+                type="password"
+                name="password"
+                placeholder="Enter Password"
+              />
+            </div>
+            <button class="btn" type="submit">Sign In</button>
+          </form>
+        </div>
+        <!-- Voucher Panel -->
+        <div class="panel" id="panel-voucher">
+          <div class="free-note">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" /></svg
+            >Enter the voucher code printed on your receipt or provided by the
+            front desk.
+          </div>
+          <!--- <div class="field">
+      <label>Username</label>
+      <input type="text" id="voucher-username" name="username" placeholder="Enter Username">
+    </div>-->
+          <div class="field">
+            <label>Voucher</label>
+            <input
+              type="text"
+              id="voucher-code"
+              name="voucher_code"
+              placeholder="Enter Voucher"
+              class="input-uppercase"
+            />
+          </div>
+          <button class="btn" type="button" onclick="handleVoucher()">
+            Connect
+          </button>
+          <div class="terms-check">
+            <input type="checkbox" id="agree-voucher" />
+            <div class="label-term">
+              I agree to the <a href="#">Terms of User</a> and
+              <a href="#">Acceptable Use Policy</a>
+            </div>
+          </div>
+          <div id="voucher-msg" class="msg"></div>
+        </div>
+        <!-- Footer -->
+        <div class="card-footer">
+          <div class="footer-brand">
+            Powered by
+            <span>Benjamin Networks</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="footer-brand">
+            Technology by
+            <span>Hspotagent Group</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#">Help</a>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+      <!--Benjamin Networks Hub-->
+      <a id="learning-link" href="#" target="_blank" class="learning-widget">
+        <div class="widget-header">
+          <span id="learning-badge" class="featured-badge"></span>
+          <h3>🎓 Benjamin Networks Recommends</h3>
+        </div>
+        <div class="widget-thumbnail">
+          <img id="learning-image" src="banner1.jpg" alt="Featured Course" />
+          <div class="play-icon">▶</div>
+        </div>
+        <div class="widget-content">
+          <h4 id="learning-title"></h4>
+          <p id="learning-description"></p>
+          <div class="widget-footer">
+            <span id="learning-level"></span>
+            <span id="learning-type"></span>
+          </div>
+        </div>
+      </a>
+    </div>
+    <script src="featured-course.js"></script>
+    <script>
+      function switchTab(name) {
+        document
+          .querySelectorAll(".tab")
+          .forEach((btn) => btn.classList.remove("active"));
+
+        event.target.classList.add("active");
+        document
+          .querySelectorAll(".panel")
+          .forEach((panel) => panel.classList.remove("active"));
+        const panel = document.getElementById("panel-" + name);
+        if (panel) {
+          panel.classList.add("active");
+        }
+      }
+      function selectPlan(el, duration) {
+        document
+          .querySelectorAll(".plan")
+          .forEach((p) => p.classList.remove("selected"));
+        el.classList.add("selected");
+        document.getElementById("selected-plan").value = duration;
+        console.log("Selected plan:", duration);
+      }
+
+      function showMsg(id, type, text) {
+        const el = document.getElementById(id);
+        el.className = "msg " + type;
+        el.textContent = text;
+      }
+
+      function handleVoucher() {
+        const code = document.getElementById("voucher-code").value.trim();
+        const agreed = document.getElementById("agree-voucher").checked;
+        if (!code)
+          return showMsg(
+            "voucher-msg",
+            "error",
+            "Please enter your voucher code.",
+          );
+        if (!agreed)
+          return showMsg(
+            "voucher-msg",
+            "error",
+            "Please accept the Terms of Use to continue.",
+          );
+        if (code.length < 5)
+          return showMsg(
+            "voucher-msg",
+            "error",
+            "Invalid voucher code. Please check and try again.",
+          );
+        showMsg("voucher-msg", "success", "Connecting… please wait.");
+        setTimeout(() => {
+          showMsg(
+            "voucher-msg",
+            "success",
+            "✓ Voucher accepted! You are now online.",
+          );
+          // create a simple session object and persist to sessionStorage
+          const session = {
+            name: code,
+            voucher: code,
+            ip: "192.168.88.210",
+            mac: "AA:BB:CC:DD:EE:FF",
+            uptime: "00:00:00",
+            download: "0 MB",
+            upload: "0 MB",
+            remaining: "--",
+          };
+          try {
+            sessionStorage.setItem("portal_current", JSON.stringify(session));
+          } catch (e) {
+            console.warn("sessionStorage not available", e);
+          }
+          // short delay so user sees the success message
+          setTimeout(() => {
+            window.location.href = "status.html";
+          }, 900);
+        }, 1200);
+      }
+      const banners = [
+        "img/banner/banner-1.jpg",
+        "img/banner/banner-2.jpg",
+        "img/banner/banner-bt-1.jpg",
+      ];
+      let current = 0;
+      setInterval(() => {
+        current++;
+        if (current >= banners.length) current = 0;
+        document.getElementById("banner").src = banners[current];
+      }, 4000);
+
+      /* ====Featured Learning Widget==== */
+      (function () {
+        const courseData = featuredCourse;
+
+        if (!courseData) {
+          return;
+        }
+
+        const badgeEl = document.getElementById("learning-badge");
+        const titleEl = document.getElementById("learning-title");
+        const descriptionEl = document.getElementById("learning-description");
+        const imageEl = document.getElementById("learning-image");
+        const linkEl = document.getElementById("learning-link");
+        const levelEl = document.getElementById("learning-level");
+        const typeEl = document.getElementById("learning-type");
+
+        if (badgeEl) {
+          badgeEl.textContent = courseData.badge || "";
+        }
+
+        if (titleEl) {
+          titleEl.textContent = courseData.title || "";
+        }
+
+        if (descriptionEl) {
+          descriptionEl.textContent = courseData.description || "";
+        }
+
+        if (imageEl) {
+          imageEl.src = courseData.image || "img/banner/banner-1.jpg";
+          imageEl.alt = courseData.title || "Featured content";
+        }
+
+        if (linkEl && courseData.link) {
+          linkEl.href = courseData.link;
+        }
+
+        if (levelEl) {
+          levelEl.textContent = courseData.level || "";
+        }
+
+        if (typeEl) {
+          typeEl.textContent = courseData.type || "";
+        }
+      })();
+    </script>
+    <a href="https://wa.me/256787216446" class="whatsapp-float"> 💬 </a>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+﻿<!doctype html>
+<html lang="en">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta http-equiv="pragma" content="no-cache">
+ <meta http-equiv="expires" content="-1">
+ <!--
+     function startClock() {
+         $(if popup == 'true')
+         open('$link-status)', hotspot_status', 'toolbar=0,locattion=0,directories=0,status=0,menubars=0,resizable=1,width=420,height=420');
+         $(endif)
+         location.href = '$(link-redirect)';
+ }
+ //-->
+ <title>Admin Login — Benjamin Networks</title>
+ <style>
+    *{
+        box-sizing: border-box;
+    }
+    body { 
+    font-family: system-ui, sans-serif; 
+    margin:0; min-height:100vh; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    background:#f4f6f9; 
+    color:#111827; 
+    }
+    .card { 
+    width:100%; 
+    max-width:420px; 
+    background:#fff; 
+    border-radius:16px; 
+    border:1px solid #dbeafe; 
+    box-shadow:0 16px 40px rgba(59,130,246,.15); 
+    padding:28px; 
+    }
+h1 { 
+    margin:0 0 8px; 
+    font-size:24px; 
+    color:#1a3c5e; 
+}
+p { 
+    margin:0 0 22px; 
+    color:#4b5563; 
+}
+label { 
+    display:block; 
+    margin-bottom:6px; 
+    font-size:13px; 
+    color:#6b7280; 
+}
+input { 
+    width:100%; 
+    padding:12px 14px; 
+    border:1px solid #cbd5e1; 
+    border-radius:10px; 
+    margin-bottom:16px; 
+}
+.btn { 
+    width:100%; 
+    padding:14px; 
+    border:none; 
+    border-radius:10px; 
+    background:#1a3c5e; 
+    color:#fff; 
+    font-weight:600; 
+    cursor:pointer;
+    transition: 0.2s; 
+}
+.btn:hover {
+    background: #162f4a;
+}
+.hint { 
+    margin-top:16px; 
+    font-size:13px; 
+    color:#6b7280; 
+    text-align:center; 
+}
+.network-badge{
+  background:#f8f9fb;
+  border:1px solid #dde3ec;
+  border-radius:6px;
+  padding:8px 12px;
+  margin-bottom:20px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#4cde8c;
+}
+.card-footer{
+  margin-top:20px;
+  padding-top:15px;
+  border-top:1px solid #dde3ec;
+  text-align:center;
+  font-size:12px;
+  color:#6b7a8d;
+}
+ </style>
+ </head>
+ <body>
+ <form class="card">
+ <h1>Administrator Access</h1>
+ <p>Benjamin Networks Management Portal</p>
+ <div class="network-badge">
+    <div class="dot"></div>
+    <span>Fast • Reliable • Affordable</span>
+ </div>
+ <label for="admin-user">Username</label>
+ <input id="admin-user" type="text">
+ <label for="admin-pass">Password</label>
+ <input id="admin-pass" type="password" placeholder="Password" >
+ <button class="btn" type="button" onclick="window.location.href='status.html'">Login</button>
+ <!--<p class="hint">Text content will be added later.</p> -->
+ <div class="card-footer">
+  Powered By <strong>Benjamin Networks</strong>
+</div>
+ </form>
+ </body>
+</html>

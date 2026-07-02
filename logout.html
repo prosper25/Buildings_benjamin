@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Benjamin | Logged Out</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="expires" content="-1">
+<style>
+* { box-sizing:border-box; 
+    margin:0; 
+    padding:0; 
+} 
+body { 
+    font-family:system-ui,sans-serif; 
+    background:#f4f6f9; 
+    min-height:100vh; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    padding:20px; 
+    color:#1a1a1a; 
+} 
+.logout-card { 
+    width:100%; 
+    max-width:460px; 
+    background:#fff; 
+    border-radius:16px; 
+    border:1px solid #dde3ec; 
+    box-shadow:0 16px 40px rgba(0,0,0,.08); 
+    overflow:hidden; 
+}  
+.card-header { 
+    background:linear-gradient(135deg,#1a3c5e,#e8a020); 
+    color:#fff; 
+    padding:28px 24px; 
+    text-align:center; 
+} 
+.logout-icon { 
+    width:70px; 
+    height:70px; 
+    margin:0 auto 15px; 
+    border-radius:50%; 
+    background:rgba(255,255,255,.15); 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    font-size:32px; 
+}  
+.logout-title { 
+    font-size:24px; 
+    font-weight:700; 
+    margin-bottom:8px; 
+} 
+.logout-message { 
+    font-size:14px; 
+    color:rgba(255,255,255,.9); 
+    line-height:1.6; 
+} 
+.card-body { 
+    padding:24px; 
+} 
+.network-badge { 
+    background:#f8f9fb; 
+    border:1px solid #dde3ec; 
+    border-radius:6px; 
+    padding:8px 12px; 
+    margin-bottom:20px; 
+    display:inline-flex; 
+    align-items:center; 
+    gap:8px; 
+} 
+.dot { 
+    width:8px; 
+    height:8px; 
+    border-radius:50%; 
+    background:#4cde8c; 
+} 
+.session-details table { 
+    width:100%; 
+    border-collapse:collapse; 
+} 
+.session-details tr { 
+    border-bottom:1px solid #eef1f5; 
+} 
+.session-details td { 
+    padding:12px 4px; 
+    font-size:14px; 
+} 
+.session-details td:first-child { 
+    color:#6b7280; 
+    font-weight:500; 
+} 
+.session-details td:last-child { 
+    text-align:right; 
+    font-weight:600; 
+    color:#111827; 
+} 
+.btn-login { 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    width:100%; 
+    margin-top:22px; 
+    padding:14px; 
+    border-radius:10px; 
+    text-decoration:none; 
+    background:#1a3c5e; 
+    color:#fff; 
+    font-weight:600; 
+    transition:.2s; 
+} 
+.btn-login:hover { 
+    background:#162f4a; 
+} 
+.card-footer { 
+    margin-top:20px; 
+    padding-top:15px; 
+    border-top:1px solid #dde3ec; 
+    text-align:center; 
+    font-size:12px; 
+    color:#6b7a8d; 
+}
+</style>
+</head>
+<body>
+    <div class="logout-card"> 
+        <div class="card-header">
+            <div class="logout-icon">✓</div>
+            <div class="logout-title">
+                Logged Out Successfully
+            </div>
+            <div class="logout-message">
+                You have successfully disconnected from Benjamin Networks.<br>Thank you for choosing our services.
+            </div>
+            </div>
+            <div class="card-body"> 
+                <div class="network-badge"> 
+                    <div class="dot"></div> 
+                <span>Fast • Reliable • Affordable</span> 
+            </div> 
+            <div class="session-details"> 
+                <table> 
+                    <tr> 
+                        <td>Username</td> 
+                        <td>$(username)</td> 
+                    </tr> 
+                    <tr> 
+                        <td>IP Address</td> 
+                        <td>$(ip)</td> 
+                    </tr> 
+                    <tr> 
+                        <td>MAC Address</td> 
+                        <td>$(mac)</td> 
+                    </tr> 
+                    <tr> 
+                        <td>Upload | Download</td> 
+                        <td>$(bytes-in-nice) | $(bytes-out-nice)</td> 
+                    </tr> 
+
+                    <tr> 
+                        <td>Session Duration</td> 
+                        <td>$(uptime)</td> 
+                    </tr> 
+
+                    $(if remain-bytes-total) 
+                    <tr> 
+                        <td>Remaining Quota</td> 
+                        <td>$(remain-bytes-total)</td> 
+                    </tr> 
+                    $(endif) 
+
+                    $(if session-time-left) 
+                    <tr> 
+                        <td>Remaining Time</td> 
+                        <td>$(session-time-left)</td> 
+                    </tr> 
+                    $(endif)
+                </table> 
+            </div> 
+            <a href="$(link-login)" class="btn-login"> 
+                Login Again 
+            </a> 
+            <div class="card-footer"> 
+                Powered By <strong>Benjamin Networks</strong> 
+            </div> 
+        </div> 
+    </div>
+</body>
+</html>
